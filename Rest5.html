@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bhojanam – Authentic Flavours, Heartfelt Meals</title>
+  <meta name="description" content="Bhojanam restaurant on Ring Road Lucknow – parathas, thalis, momos, snacks, beverages and more. Open 9 AM–11 PM."/>
+
+  <!-- Bootstrap 5 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <!-- AOS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"/>
+
+  <style>
+    :root {
+      --saffron:    #E8720C;
+      --saffron-lt: #F9A04A;
+      --cream:      #FDF6EC;
+      --dark:       #1A1208;
+      --charcoal:   #2E2416;
+      --muted:      #7A6A55;
+      --border:     #E8D9C4;
+      --card-bg:    #FFFFFF;
+      --section-alt:#FFF8F0;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      font-size: 15px;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--saffron); border-radius: 3px; }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      background: var(--dark) !important;
+      padding: 0.9rem 0;
+      transition: box-shadow .3s;
+    }
+    .navbar.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,.4); }
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: var(--saffron) !important;
+      letter-spacing: 1px;
+    }
+    .navbar-brand span { color: #fff; }
+    .navbar-toggler { border-color: var(--saffron); }
+    .navbar-toggler-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23E8720C' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e"); }
+    .nav-link {
+      color: rgba(255,255,255,.75) !important;
+      font-weight: 500;
+      font-size: .9rem;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      padding: .5rem 1rem !important;
+      transition: color .2s;
+    }
+    .nav-link:hover { color: var(--saffron) !important; }
+
+    /* ── HERO ── */
+    #home {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1A1208 0%, #2E1D08 40%, #4A2E0A 70%, #1A1208 100%);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #home::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 60% 40%, rgba(232,114,12,.18) 0%, transparent 70%);
+    }
+    /* decorative rings */
+    #home::after {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      border: 1px solid rgba(232,114,12,.12);
+      top: -100px; right: -150px;
+    }
+    .hero-ring {
+      position: absolute;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      border: 1px solid rgba(232,114,12,.08);
+      bottom: -80px; left: -80px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(232,114,12,.15);
+      border: 1px solid rgba(232,114,12,.3);
+      color: var(--saffron-lt);
+      font-size: .75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: .4rem 1.1rem;
+      border-radius: 50px;
+      margin-bottom: 1.4rem;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.05;
+      margin-bottom: .5rem;
+    }
+    .hero-title .accent { color: var(--saffron); }
+    .hero-sub {
+      color: rgba(255,255,255,.55);
+      font-size: clamp(.95rem, 2vw, 1.2rem);
+      font-weight: 300;
+      letter-spacing: 1px;
+      margin-bottom: 2.4rem;
+    }
+    .btn-cta {
+      background: var(--saffron);
+      color: #fff;
+      border: none;
+      padding: .85rem 2.4rem;
+      border-radius: 50px;
+      font-size: .95rem;
+      font-weight: 600;
+      letter-spacing: .5px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      transition: background .25s, transform .2s, box-shadow .25s;
+      box-shadow: 0 8px 28px rgba(232,114,12,.4);
+    }
+    .btn-cta:hover {
+      background: var(--saffron-lt);
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 36px rgba(232,114,12,.5);
+    }
+    .hero-stats {
+      margin-top: 3.5rem;
+      display: flex;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .stat-item { text-align: left; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--saffron);
+      line-height: 1;
+    }
+    .stat-label { color: rgba(255,255,255,.45); font-size: .8rem; letter-spacing: 1px; text-transform: uppercase; }
+
+    /* ── SECTION DEFAULTS ── */
+    section { padding: 90px 0; }
+    .section-tag {
+      display: inline-block;
+      font-size: .7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--saffron);
+      font-weight: 600;
+      margin-bottom: .6rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 700;
+      color: var(--dark);
+      line-height: 1.2;
+    }
+    .section-line {
+      width: 48px; height: 3px;
+      background: var(--saffron);
+      border-radius: 2px;
+      margin: 1rem 0 1.5rem;
+    }
+    .section-desc { color: var(--muted); font-size: .95rem; max-width: 560px; line-height: 1.7; }
+
+    /* ── ABOUT ── */
+    #about { background: var(--dark); }
+    #about .section-title { color: #fff; }
+    #about .section-desc { color: rgba(255,255,255,.5); }
+    .about-card {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 16px;
+      padding: 1.8rem;
+      transition: border-color .3s, background .3s;
+    }
+    .about-card:hover {
+      background: rgba(232,114,12,.06);
+      border-color: rgba(232,114,12,.25);
+    }
+    .about-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      background: rgba(232,114,12,.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      color: var(--saffron);
+      margin-bottom: 1rem;
+    }
+    .about-card h6 {
+      color: #fff; font-weight: 600; margin-bottom: .4rem; font-size: .9rem;
+    }
+    .about-card p { color: rgba(255,255,255,.5); font-size: .85rem; line-height: 1.6; margin: 0; }
+    .specialty-pill {
+      display: inline-block;
+      background: rgba(232,114,12,.1);
+      border: 1px solid rgba(232,114,12,.2);
+      color: var(--saffron-lt);
+      border-radius: 50px;
+      padding: .3rem .9rem;
+      font-size: .8rem;
+      margin: .2rem;
+    }
+
+    /* ── MENU ── */
+    #menu { background: var(--section-alt); }
+
+    /* sticky category jump-bar */
+    .cat-nav-wrap {
+      position: sticky;
+      top: 64px;
+      z-index: 100;
+      background: var(--section-alt);
+      padding: .75rem 0 .75rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 3rem;
+      transform: translateZ(0);
+    }
+    .cat-nav {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: .5rem;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .cat-nav::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      color: var(--muted);
+      border-radius: 50px;
+      padding: .4rem 1.1rem;
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .4px;
+      cursor: pointer;
+      transition: all .2s;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .cat-pill:hover, .cat-pill.active {
+      background: var(--saffron);
+      border-color: var(--saffron);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(232,114,12,.3);
+    }
+
+    /* category block */
+    .menu-category { margin-bottom: 3.5rem; scroll-margin-top: 140px; }
+    .cat-heading {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+    }
+    .cat-heading-line { flex: 1; height: 1px; background: var(--border); }
+    .cat-heading-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--dark);
+      white-space: nowrap;
+    }
+    .cat-heading-icon {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: var(--saffron);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff;
+      font-size: .85rem;
+      flex-shrink: 0;
+    }
+
+    .menu-grid { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+    .menu-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.3rem 1.5rem;
+      flex: 1 1 calc(33% - 1rem);
+      min-width: 240px;
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .menu-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px; height: 100%;
+      background: var(--saffron);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform .3s;
+      border-radius: 0 2px 2px 0;
+    }
+    .menu-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,.09); border-color: #e0cbb3; }
+    .menu-card:hover::before { transform: scaleY(1); }
+    .menu-card .item-name {
+      font-weight: 600;
+      color: var(--dark);
+      font-size: .95rem;
+      margin-bottom: .25rem;
+      line-height: 1.3;
+    }
+    .menu-card .item-desc { color: var(--muted); font-size: .78rem; line-height: 1.5; margin-bottom: .6rem; }
+    .price-tag {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--saffron);
+    }
+    .price-tag small { font-family: 'DM Sans', sans-serif; font-size: .75rem; color: var(--muted); font-weight: 400; }
+    .veg-dot {
+      display: inline-block;
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      border: 1.5px solid #2e7d32;
+      background: #4caf50;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+    .nonveg-dot {
+      display: inline-block;
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      border: 1.5px solid #b71c1c;
+      background: #e53935;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+    .menu-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: .5rem;
+    }
+
+    /* note banner */
+    .menu-note {
+      background: rgba(232,114,12,.08);
+      border: 1px dashed rgba(232,114,12,.3);
+      border-radius: 10px;
+      padding: .6rem 1rem;
+      font-size: .8rem;
+      color: var(--muted);
+      margin-top: .4rem;
+    }
+
+    /* special highlight card */
+    .menu-card.highlight {
+      background: linear-gradient(135deg, #fff8f0, #fff);
+      border-color: #f5c98a;
+    }
+    .highlight-badge {
+      display: inline-block;
+      background: var(--saffron);
+      color: #fff;
+      font-size: .65rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: .2rem .6rem;
+      border-radius: 4px;
+      margin-bottom: .4rem;
+    }
+
+    /* ── CONTACT / FOOTER ── */
+    #contact { background: var(--dark); padding-bottom: 0; }
+    #contact .section-title { color: #fff; }
+    .contact-box {
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 20px;
+      padding: 2.5rem;
+    }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.6rem;
+    }
+    .contact-item:last-child { margin-bottom: 0; }
+    .c-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      border-radius: 12px;
+      background: rgba(232,114,12,.1);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--saffron);
+      font-size: 1rem;
+    }
+    .c-label { color: rgba(255,255,255,.35); font-size: .72rem; text-transform: uppercase; letter-spacing: 1px; }
+    .c-value { color: #fff; font-size: .92rem; font-weight: 500; margin-top: .1rem; }
+    .c-value a { color: var(--saffron-lt); text-decoration: none; }
+    .c-value a:hover { color: var(--saffron); }
+    .social-row { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1rem; }
+    .social-btn {
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,.6);
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all .2s;
+    }
+    .social-btn:hover { background: var(--saffron); border-color: var(--saffron); color: #fff; transform: translateY(-2px); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.06);
+      margin-top: 3rem;
+      padding: 1.4rem 0;
+      text-align: center;
+      color: rgba(255,255,255,.25);
+      font-size: .8rem;
+    }
+    .footer-bottom span { color: var(--saffron); }
+
+    /* ── MAP PLACEHOLDER ── */
+    .map-placeholder {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.07);
+      background: rgba(255,255,255,.03);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      min-height: 260px;
+      gap: .6rem;
+    }
+    .map-placeholder i { font-size: 2.5rem; color: rgba(232,114,12,.4); }
+    .map-placeholder p { color: rgba(255,255,255,.35); font-size: .85rem; text-align: center; padding: 0 1rem; }
+
+    /* ── BACK TO TOP ── */
+    #btt {
+      position: fixed; bottom: 24px; right: 24px; z-index: 999;
+      width: 44px; height: 44px;
+      background: var(--saffron);
+      color: #fff;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(232,114,12,.4);
+      opacity: 0; pointer-events: none;
+      transition: opacity .3s, transform .3s;
+    }
+    #btt.show { opacity: 1; pointer-events: all; }
+    #btt:hover { transform: translateY(-3px); color: #fff; }
+
+    /* ── RESPONSIVE TWEAKS ── */
+    @media(max-width: 768px) {
+      .menu-card { flex: 1 1 100%; }
+      .hero-stats { gap: 1.5rem; }
+    }
+    @media(min-width: 768px) and (max-width: 1100px) {
+      .menu-card { flex: 1 1 calc(50% - 1rem); }
+    }
+    @media(min-width: 1100px) {
+      .menu-card { flex: 1 1 calc(33% - 1rem); }
+    }
+
+    /* ── DIVIDER ORNAMENT ── */
+    .ornament {
+      text-align: center;
+      color: var(--border);
+      font-size: 1.2rem;
+      letter-spacing: 12px;
+      margin: .5rem 0;
+    }
+
+    /* AOS overrides */
+    [data-aos] { transition-duration: 550ms !important; }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ NAVBAR ══════════ -->
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="#home">Bhoj<span>anam</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav gap-1">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section id="home">
+  <div class="hero-ring"></div>
+  <div class="container position-relative" style="z-index:2;">
+    <div class="row align-items-center">
+      <div class="col-lg-7">
+        <div class="hero-badge" data-aos="fade-down">
+          <i class="fas fa-utensils me-2"></i> Ring Road, Lucknow
+        </div>
+        <h1 class="hero-title" data-aos="fade-up" data-aos-delay="80">
+          Honest Food.<br><span class="accent">Soulful</span> Flavours.
+        </h1>
+        <p class="hero-sub" data-aos="fade-up" data-aos-delay="160">
+          Fresh parathas, hearty thalis, crispy momos & more — made with love, served with warmth.
+        </p>
+        <a href="#menu" class="btn-cta" data-aos="fade-up" data-aos-delay="240">
+          <i class="fas fa-scroll"></i> Explore Menu
+        </a>
+        <div class="hero-stats" data-aos="fade-up" data-aos-delay="320">
+          <div class="stat-item">
+            <div class="stat-num">50+</div>
+            <div class="stat-label">Dishes</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">₹15</div>
+            <div class="stat-label">Starting at</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">14hrs</div>
+            <div class="stat-label">Open daily</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5 d-none d-lg-flex justify-content-center align-items-center">
+        <!-- Decorative text illustration -->
+        <div style="text-align:center; position:relative;">
+          <div style="font-family:'Playfair Display',serif; font-size:8rem; font-weight:900; color:rgba(232,114,12,.07); line-height:1; user-select:none; letter-spacing:-4px;">भोज</div>
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;">
+            <div style="width:64px;height:1px;background:rgba(232,114,12,.3);"></div>
+            <div style="font-family:'Playfair Display',serif;color:rgba(255,255,255,.55);font-size:1.1rem;letter-spacing:4px;">SINCE</div>
+            <div style="font-family:'Playfair Display',serif;color:var(--saffron);font-size:2rem;font-weight:700;">2024</div>
+            <div style="width:64px;height:1px;background:rgba(232,114,12,.3);"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ABOUT ══════════ -->
+<section id="about">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+
+      <div class="col-lg-5" data-aos="fade-right">
+        <div class="section-tag"><i class="fas fa-leaf me-1"></i> Our Story</div>
+        <h2 class="section-title">Where Every Meal Feels Like Home</h2>
+        <div class="section-line"></div>
+        <p class="section-desc">
+          Bhojanam is a cosy neighbourhood eatery on Lucknow's Ring Road, born from a simple belief — that great food doesn't need to be expensive. From crispy morning parathas to filling thalis and evening snacks, we serve real, unpretentious Indian cooking every single day.
+        </p>
+        <div class="mt-4">
+          <p class="section-tag mb-2"><i class="fas fa-star me-1"></i> Specialities</p>
+          <span class="specialty-pill">Paratha Junction</span>
+          <span class="specialty-pill">Rose Momos</span>
+          <span class="specialty-pill">Special Thalis</span>
+          <span class="specialty-pill">Paneer Dishes</span>
+          <span class="specialty-pill">Kulhad Chai</span>
+          <span class="specialty-pill">Biriyani</span>
+          <span class="specialty-pill">Desi Beverages</span>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="row g-3">
+          <div class="col-sm-6" data-aos="fade-up" data-aos-delay="0">
+            <div class="about-card h-100">
+              <div class="about-icon"><i class="fas fa-clock"></i></div>
+              <h6>Opening Hours</h6>
+              <p>9:00 AM – 11:00 PM<br>Open 7 days a week<br>Dine-in · Takeaway · Delivery</p>
+            </div>
+          </div>
+          <div class="col-sm-6" data-aos="fade-up" data-aos-delay="80">
+            <div class="about-card h-100">
+              <div class="about-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <h6>Location</h6>
+              <p>Beside R. K. Marbel<br>Ring Road, Lucknow<br>Pincode – 226022</p>
+            </div>
+          </div>
+          <div class="col-sm-6" data-aos="fade-up" data-aos-delay="160">
+            <div class="about-card h-100">
+              <div class="about-icon"><i class="fas fa-phone-alt"></i></div>
+              <h6>Call & WhatsApp</h6>
+              <p>7905284884<br><small>Send "Hi" on WhatsApp<br>for daily specials &amp; updates</small></p>
+            </div>
+          </div>
+          <div class="col-sm-6" data-aos="fade-up" data-aos-delay="240">
+            <div class="about-card h-100">
+              <div class="about-icon"><i class="fas fa-coffee"></i></div>
+              <h6>Monthly Breakfast</h6>
+              <p>Just ₹60 per day<br>Poha · Upma · Besan Chilla<br>Suji Chilla &amp; more</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ MENU ══════════ -->
+<section id="menu">
+  <div class="container">
+    <div class="text-center mb-4" data-aos="fade-up">
+      <div class="section-tag"><i class="fas fa-utensils me-1"></i> Our Menu</div>
+      <h2 class="section-title">Something for Every Craving</h2>
+      <div class="section-line mx-auto"></div>
+      <p class="section-desc mx-auto text-center">
+        Fresh ingredients. Honest prices. Cooked with care — every item, every time.
+      </p>
+    </div>
+  </div>
+
+  <!-- Sticky jump-nav -->
+  <div class="cat-nav-wrap">
+    <div class="container">
+      <div class="cat-nav" id="catNav">
+        <a class="cat-pill active" href="#cat-paratha"><i class="fas fa-bread-slice me-1"></i>Paratha Junction</a>
+        <a class="cat-pill" href="#cat-momo"><i class="fas fa-circle me-1"></i>Rose Momo</a>
+        <a class="cat-pill" href="#cat-quickpick"><i class="fas fa-bolt me-1"></i>Quick Pick</a>
+        <a class="cat-pill" href="#cat-meal"><i class="fas fa-bowl-rice me-1"></i>Meal &amp; Dessert</a>
+        <a class="cat-pill" href="#cat-breakfast"><i class="fas fa-sun me-1"></i>Monthly Breakfast</a>
+        <a class="cat-pill" href="#cat-beverages"><i class="fas fa-mug-hot me-1"></i>Beverages</a>
+        <a class="cat-pill" href="#cat-snacks"><i class="fas fa-pepper-hot me-1"></i>Special Snacks</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- ── PARATHA JUNCTION ── -->
+    <div class="menu-category" id="cat-paratha">
+    <div class="cat-heading">
+      <div class="cat-heading-icon"><i class="fas fa-bread-slice"></i></div>
+      <div class="cat-heading-title">The Paratha Junction</div>
+      <div class="cat-heading-line"></div>
+    </div>
+    <div class="menu-grid">
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Aloo Paratha</div>
+          <div class="price-tag">₹40 <small>/ 70</small></div>
+        </div>
+        <div class="item-desc">Classic spiced potato-stuffed paratha. 1 pc / 2 pcs.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Pyaz Paratha</div>
+          <div class="price-tag">₹45 <small>/ 80</small></div>
+        </div>
+        <div class="item-desc">Crispy onion-stuffed paratha with a punch of flavour.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Gobhi Paratha</div>
+          <div class="price-tag">₹45 <small>/ 80</small></div>
+        </div>
+        <div class="item-desc">Spiced cauliflower filling in a golden, flaky paratha.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Paneer Paratha</div>
+          <div class="price-tag">₹50 <small>/ 90</small></div>
+        </div>
+        <div class="item-desc">Creamy cottage cheese stuffing — always a crowd favourite.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Satu Paratha</div>
+          <div class="price-tag">₹50 <small>/ 90</small></div>
+        </div>
+        <div class="item-desc">Nutritious roasted gram flour stuffing, full of earthy goodness.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Mix Paratha</div>
+          <div class="price-tag">₹60 <small>/ 100</small></div>
+        </div>
+        <div class="item-desc">A medley of mixed veggie stuffings in one hearty paratha.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Gud Ka Paratha</div>
+          <div class="price-tag">₹60 <small>/ 100</small></div>
+        </div>
+        <div class="item-desc">Sweet jaggery-stuffed paratha — a comforting desi dessert bite.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Garlic Paratha</div>
+          <div class="price-tag">₹50 <small>/ 90</small></div>
+        </div>
+        <div class="item-desc">Buttery paratha loaded with fragrant roasted garlic.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Triangle Paratha</div>
+          <div class="price-tag">₹15</div>
+        </div>
+        <div class="item-desc">Simple, classic plain paratha — perfect with sabji or pickle.</div>
+      </div>
+
+      <div class="menu-card" style="flex:1 1 100%; background:rgba(232,114,12,.04); border-color:#f5c98a;">
+        <div class="menu-note"><i class="fas fa-info-circle me-1" style="color:var(--saffron);"></i> All parathas are served with butter. Extra butter ₹10 per piece.</div>
+      </div>
+    </div><!-- /menu-grid -->
+    </div><!-- /cat-paratha -->
+
+    <!-- ── ROSE MOMO ── -->
+    <div class="menu-category" id="cat-momo">
+    <div class="cat-heading">
+      <div class="cat-heading-icon"><i class="fas fa-circle"></i></div>
+      <div class="cat-heading-title">Rose Momo</div>
+      <div class="cat-heading-line"></div>
+    </div>
+    <div class="menu-grid">
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Veg. Momo</div>
+          <div class="price-tag">₹40 <small>(6 pcs) / 70 (12 pcs)</small></div>
+        </div>
+        <div class="item-desc">Delicate steamed dumplings filled with seasoned vegetables.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Paneer Momo</div>
+          <div class="price-tag">₹50 <small>(6 pcs) / 90 (12 pcs)</small></div>
+        </div>
+        <div class="item-desc">Soft momos stuffed with spiced cottage cheese.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="nonveg-dot"></div>
+          <div class="item-name">Fried Momo</div>
+          <div class="price-tag">₹70 <small>(6 pcs) / 100 (12 pcs)</small></div>
+        </div>
+        <div class="item-desc">Crispy fried momos with a golden crust and juicy filling.</div>
+      </div>
+
+      <div class="menu-card" style="flex:1 1 100%; background:rgba(232,114,12,.04); border-color:#f5c98a;">
+        <div class="menu-note"><i class="fas fa-info-circle me-1" style="color:var(--saffron);"></i> Momos are served with butter at an extra charge of ₹10.</div>
+      </div>
+    </div><!-- /menu-grid -->
+    </div><!-- /cat-momo -->
+
+    <!-- ── QUICK PICK ── -->
+    <div class="menu-category" id="cat-quickpick">
+    <div class="cat-heading">
+      <div class="cat-heading-icon"><i class="fas fa-bolt"></i></div>
+      <div class="cat-heading-title">Quick Pick</div>
+      <div class="cat-heading-line"></div>
+    </div>
+    <div class="menu-grid">
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Bun Makhan</div>
+          <div class="price-tag">₹30</div>
+        </div>
+        <div class="item-desc">Soft bun slathered generously with fresh white butter. Also available as Jumbo set with chai at ₹50.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>French Fries</div>
+          <div class="price-tag">₹50 <small>/ 90</small></div>
+        </div>
+        <div class="item-desc">Crispy golden fries — perfect evening munchies. Half / Full.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Cheese Butter Maggi</div>
+          <div class="price-tag">₹100</div>
+        </div>
+        <div class="item-desc">Indulgent cheesy buttery Maggi — a guilty pleasure done right.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Plain Maggi (Butter)</div>
+          <div class="price-tag">₹40 <small>/ 50</small></div>
+        </div>
+        <div class="item-desc">Classic Maggi tossed in butter — simple and satisfying.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Veg. Maggi (Butter)</div>
+          <div class="price-tag">₹60 <small>/ 100</small></div>
+        </div>
+        <div class="item-desc">Loaded vegetable Maggi in butter. Half / Full.</div>
+      </div>
+
+    </div><!-- /menu-grid -->
+    </div><!-- /cat-quickpick -->
+
+    <!-- ── MEAL & DESSERT ── -->
+    <div class="menu-category" id="cat-meal">
+    <div class="cat-heading">
+      <div class="cat-heading-icon"><i class="fas fa-bowl-rice"></i></div>
+      <div class="cat-heading-title">Meal &amp; Dessert</div>
+      <div class="cat-heading-line"></div>
+    </div>
+    <div class="menu-grid">
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Chhole Chawal / Puri Sabji / Chhole Puri</div>
+          <div class="price-tag">₹50 <small>/ 90</small></div>
+        </div>
+        <div class="item-desc">North Indian comfort classics. Half / Full.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Razma Chawal / Daal Chawal</div>
+          <div class="price-tag">₹50 <small>/ 90</small></div>
+        </div>
+        <div class="item-desc">Home-style dal and rajma served with fragrant rice.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Paneer Butter Masala / Kadhai Paneer</div>
+          <div class="price-tag">₹150 <small>/ 250</small></div>
+        </div>
+        <div class="item-desc">Rich, restaurant-style paneer gravies. Half / Full.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Matar Paneer / Paneer Do Pyaza</div>
+          <div class="price-tag">₹120 <small>/ 220</small></div>
+        </div>
+        <div class="item-desc">Tangy, spiced paneer curries. Half / Full.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Sahi Paneer / Afgani Paneer</div>
+          <div class="price-tag">₹160 <small>/ 300</small></div>
+        </div>
+        <div class="item-desc">Rich, creamy, aromatic paneer preparations. Half / Full.</div>
+      </div>
+
+      <div class="menu-card highlight">
+        <div class="highlight-badge">Best Value</div>
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Half Thal</div>
+          <div class="price-tag">₹80</div>
+        </div>
+        <div class="item-desc">1 Sabji + 2 Roti + Dal Tadka + Rice + Salad.</div>
+      </div>
+
+      <div class="menu-card highlight">
+        <div class="highlight-badge">Popular</div>
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Full Thal</div>
+          <div class="price-tag">₹110</div>
+        </div>
+        <div class="item-desc">1 Sabji + Chole/Dry Veg + 4 Roti + Dal Fry + Rice + Salad.</div>
+      </div>
+
+      <div class="menu-card highlight">
+        <div class="highlight-badge">Chef's Special</div>
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Special Thal</div>
+          <div class="price-tag">₹140</div>
+        </div>
+        <div class="item-desc">Paneer Gravy + Seasonal Sabji + Dal Fry + 4 Butter Roti + Rice.</div>
+      </div>
+
+      <div class="menu-card highlight">
+        <div class="highlight-badge">⭐ Delux</div>
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Delux Thal</div>
+          <div class="price-tag">₹180</div>
+        </div>
+        <div class="item-desc">Bhojanam Special Paneer + Dry Veg + Dal Fry + 4 Butter Roti + Salad + Raita + Dessert.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Tawa Roti / Butter Roti / Missi Roti</div>
+          <div class="price-tag">₹8 <small>/ 12 / 15</small></div>
+        </div>
+        <div class="item-desc">Fresh-off-the-tawa breads per piece.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Hyderabadi Dum Biriyani</div>
+          <div class="price-tag">₹90 <small>/ 150</small></div>
+        </div>
+        <div class="item-desc">Aromatic layered biryani slow-cooked to perfection.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="nonveg-dot"></span>Anda Biriyani</div>
+          <div class="price-tag">₹90 <small>/ 150</small></div>
+        </div>
+        <div class="item-desc">Egg biryani — fragrant, spiced and layered. Half / Full.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="nonveg-dot"></span>Anda Kari</div>
+          <div class="price-tag">₹80</div>
+        </div>
+        <div class="item-desc">Spiced egg curry — rich gravy, perfect with roti or rice.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="nonveg-dot"></span>Anda Bhurji</div>
+          <div class="price-tag">₹100</div>
+        </div>
+        <div class="item-desc">Masala scrambled eggs — a hearty, quick favourite.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Plain Dahi / Vegetable Raita</div>
+          <div class="price-tag">₹30 <small>/ 50</small></div>
+        </div>
+        <div class="item-desc">Cooling accompaniments for your meal.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Gulab Jamun</div>
+          <div class="price-tag">₹25</div>
+        </div>
+        <div class="item-desc">Soft, syrup-soaked gulab jamuns to end your meal sweetly.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Dal Fry / Dry Veg / Chhola / Rajma / Aloo Tamtar</div>
+          <div class="price-tag">₹60 <small>/ 100</small></div>
+        </div>
+        <div class="item-desc">Choice of any one sabji — served half or full portion.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Steam Rice</div>
+          <div class="price-tag">₹40 <small>/ 70</small></div>
+        </div>
+        <div class="item-desc">Plain steamed rice. Half / Full.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Jeera Rice</div>
+          <div class="price-tag">₹50 <small>/ 90</small></div>
+        </div>
+        <div class="item-desc">Fragrant cumin-tempered rice. Half / Full.</div>
+      </div>
+
+    </div><!-- /menu-grid -->
+    </div><!-- /cat-meal -->
+
+    <!-- ── MONTHLY BREAKFAST ── -->
+    <div class="menu-category" id="cat-breakfast">
+    <div class="cat-heading">
+      <div class="cat-heading-icon"><i class="fas fa-sun"></i></div>
+      <div class="cat-heading-title">Monthly Breakfast</div>
+      <div class="cat-heading-line"></div>
+    </div>
+    <div class="menu-grid">
+
+      <div class="menu-card highlight">
+        <div class="highlight-badge">🌅 Daily @ ₹60</div>
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Poha</div>
+          <div class="price-tag">₹60 <small>/day</small></div>
+        </div>
+        <div class="item-desc">Light, flattened rice cooked with mustard, curry leaves &amp; veggies.</div>
+      </div>
+
+      <div class="menu-card highlight">
+        <div class="highlight-badge">🌅 Daily @ ₹60</div>
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Upma</div>
+          <div class="price-tag">₹60 <small>/day</small></div>
+        </div>
+        <div class="item-desc">Warm semolina porridge tempered with spices and vegetables.</div>
+      </div>
+
+      <div class="menu-card highlight">
+        <div class="highlight-badge">🌅 Daily @ ₹60</div>
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Besan Chilla</div>
+          <div class="price-tag">₹60 <small>/day</small></div>
+        </div>
+        <div class="item-desc">Crispy gram flour pancake — protein-rich morning favourite.</div>
+      </div>
+
+      <div class="menu-card highlight">
+        <div class="highlight-badge">🌅 Daily @ ₹60</div>
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Suji Chilla</div>
+          <div class="price-tag">₹60 <small>/day</small></div>
+        </div>
+        <div class="item-desc">Soft semolina pancake — light and perfect to start the day.</div>
+      </div>
+
+      <div class="menu-card highlight">
+        <div class="highlight-badge">⭐ Combo Deal</div>
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Bun With Extra Makhan &amp; Jumbo Chai</div>
+          <div class="price-tag">₹50</div>
+        </div>
+        <div class="item-desc">Soft bun loaded with extra white butter paired with a big cup of chai — the perfect morning combo.</div>
+      </div>
+
+      <div class="menu-card" style="flex:1 1 100%; background:rgba(232,114,12,.04); border-color:#f5c98a;">
+        <div class="menu-note"><i class="fas fa-info-circle me-1" style="color:var(--saffron);"></i> Monthly breakfast available at just ₹60/day. Options rotate daily — Poha · Upma · Besan Chilla · Suji Chilla &amp; more. Also available: Monthly Lunch / Dinner (Packed Thal). Kitty &amp; Gatherings welcome — Dine, Delivery &amp; Take Away.</div>
+      </div>
+
+    </div><!-- /menu-grid -->
+    </div><!-- /cat-breakfast -->
+
+    <!-- ── BEVERAGES ── -->
+    <div class="menu-category" id="cat-beverages">
+    <div class="cat-heading">
+      <div class="cat-heading-icon"><i class="fas fa-mug-hot"></i></div>
+      <div class="cat-heading-title">Beverages</div>
+      <div class="cat-heading-line"></div>
+    </div>
+    <div class="menu-grid">
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Kulhad Chai</div>
+          <div class="price-tag">₹15 <small>/ 30</small></div>
+        </div>
+        <div class="item-desc">Earthy clay cup tea — 100ml / 200ml. True desi experience.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Special Chai</div>
+          <div class="price-tag">₹25 <small>/ 40</small></div>
+        </div>
+        <div class="item-desc">Our signature brew — 100ml / 200ml. Spiced and fragrant.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Masala Chai</div>
+          <div class="price-tag">₹30</div>
+        </div>
+        <div class="item-desc">Warming blend of spices and strong tea leaves.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Coffee / Butter Coffee</div>
+          <div class="price-tag">₹50 <small>/ 70</small></div>
+        </div>
+        <div class="item-desc">Classic hot coffee or rich buttery brew for an extra kick.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Cold Coffee</div>
+          <div class="price-tag">₹90</div>
+        </div>
+        <div class="item-desc">Chilled, creamy blended coffee to beat the heat.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Black Coffee</div>
+          <div class="price-tag">₹60</div>
+        </div>
+        <div class="item-desc">Bold, no-fuss black coffee for purists.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Tomato / Vegetable Soup</div>
+          <div class="price-tag">₹100</div>
+        </div>
+        <div class="item-desc">Warm, comforting homestyle soup — perfect for cold evenings.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Moong Daal Tadka — Winter Special</div>
+          <div class="price-tag">₹100</div>
+        </div>
+        <div class="item-desc">Wholesome moong soup with a sizzling tadka, seasonal favourite.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Mojito</div>
+          <div class="price-tag">₹100</div>
+        </div>
+        <div class="item-desc">Refreshing mint-lime mocktail to lift your spirits.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Blue Lagoon</div>
+          <div class="price-tag">₹150</div>
+        </div>
+        <div class="item-desc">Vibrant electric-blue mocktail — Instagram-worthy and delicious.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Chocolate Milk Shake</div>
+          <div class="price-tag">₹100</div>
+        </div>
+        <div class="item-desc">Thick, creamy chocolate shake made fresh to order.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Satu Thandhai / Dahi Thandhai (Lassi)</div>
+          <div class="price-tag">₹40</div>
+        </div>
+        <div class="item-desc">Traditional cooling drinks. Pure, wholesome, refreshing.</div>
+      </div>
+
+    </div><!-- /menu-grid -->
+    </div><!-- /cat-beverages -->
+
+    <!-- ── SPECIAL SNACKS ── -->
+    <div class="menu-category" id="cat-snacks">
+    <div class="cat-heading">
+      <div class="cat-heading-icon"><i class="fas fa-pepper-hot"></i></div>
+      <div class="cat-heading-title">Bhojanam Special Snacks</div>
+      <div class="cat-heading-line"></div>
+    </div>
+    <div class="menu-grid">
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Chilli Paneer</div>
+          <div class="price-tag">₹150 <small>(8 pcs)</small></div>
+        </div>
+        <div class="item-desc">Indo-Chinese style crispy paneer tossed in fiery sauces.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Paneer Bhurji</div>
+          <div class="price-tag">₹150</div>
+        </div>
+        <div class="item-desc">Scrambled spiced paneer — great with roti or as a snack.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Manchurian — Veg / Paneer</div>
+          <div class="price-tag">₹120 <small>/ 150 (8 pcs)</small></div>
+        </div>
+        <div class="item-desc">Saucy, tangy Indo-Chinese Manchurian balls.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Paneer 65 — Gravy / Dry</div>
+          <div class="price-tag">₹130 <small>/ 150 (8 pcs)</small></div>
+        </div>
+        <div class="item-desc">Crispy paneer in spicy South-inspired masala.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Paneer Schezwan — Fried Rice / Noodles</div>
+          <div class="price-tag">₹90 <small>/ 150</small></div>
+        </div>
+        <div class="item-desc">Spicy schezwan-tossed rice or noodles with paneer. Half / Full.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Fry Satu Bati Chokha</div>
+          <div class="price-tag">₹40 <small>(2 pcs)</small></div>
+        </div>
+        <div class="item-desc">Authentic Bihari bati with smoky chokha — a regional delight.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Honey Chilly Potato</div>
+          <div class="price-tag">₹80 <small>/ 150</small></div>
+        </div>
+        <div class="item-desc">Sweet and spicy crispy potato bites. Half / Full.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Sandwich — Veg / Paneer</div>
+          <div class="price-tag">₹50 <small>/ 70</small></div>
+        </div>
+        <div class="item-desc">Grilled sandwiches — light, fresh, and filling.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Paneer Pakoda / Veg. Cutlet</div>
+          <div class="price-tag">₹80 <small>(5 pcs) / 150 (10 pcs)</small></div>
+        </div>
+        <div class="item-desc">Golden-fried paneer fritters or vegetable cutlets.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Pasta — Red / White Sauce</div>
+          <div class="price-tag">₹100 <small>/ 180</small></div>
+        </div>
+        <div class="item-desc">Creamy Italian-style pasta. Half / Full.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Pav Bhaji</div>
+          <div class="price-tag">₹60 <small>(4 pc) / 100 (8 pc)</small></div>
+        </div>
+        <div class="item-desc">Mumbai-style buttery pav with thick spiced bhaji.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Pizza — Cheese / Corn / Veggi</div>
+          <div class="price-tag">₹149 <small>/ 199 / 299</small></div>
+        </div>
+        <div class="item-desc">Baked in-house pizzas with fresh toppings.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Chilly Potato</div>
+          <div class="price-tag">₹60 <small>/ 100</small></div>
+        </div>
+        <div class="item-desc">Tossed spicy potato — addictive evening snack. Half / Full.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Veg — Fried Rice / Noodles</div>
+          <div class="price-tag">₹60 <small>/ 100</small></div>
+        </div>
+        <div class="item-desc">Classic Indo-Chinese veggie rice or noodles. Half / Full.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Chilly Garlic — Fried Rice / Noodles</div>
+          <div class="price-tag">₹70 <small>/ 120</small></div>
+        </div>
+        <div class="item-desc">Punchy garlic-chilli tossed rice or noodles. Half / Full.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Hakka Noodles</div>
+          <div class="price-tag">₹80 <small>/ 150</small></div>
+        </div>
+        <div class="item-desc">Stir-fried noodles with vegetables and sauces. Half / Full.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Macaroni</div>
+          <div class="price-tag">₹60 <small>/ 100</small></div>
+        </div>
+        <div class="item-desc">Spiced or saucy macaroni — comfort in every bite. Half / Full.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-header">
+          <div class="item-name"><span class="veg-dot"></span>Mix Pakoda Platter</div>
+          <div class="price-tag">₹100</div>
+        </div>
+        <div class="item-desc">Assorted crispy pakodas — the perfect tea-time platter.</div>
+      </div>
+
+    </div><!-- /menu-grid -->
+    </div><!-- /cat-snacks -->
+
+  </div><!-- /container -->
+</section>
+
+<!-- ══════════ CONTACT ══════════ -->
+<section id="contact">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+
+      <div class="col-lg-5" data-aos="fade-right">
+        <div class="section-tag" style="color:var(--saffron-lt);"><i class="fas fa-map-pin me-1"></i> Find Us</div>
+        <h2 class="section-title">Come Visit,<br>You're Always Welcome</h2>
+        <div class="section-line"></div>
+        <p style="color:rgba(255,255,255,.45); font-size:.9rem; line-height:1.7; margin-bottom:2rem;">
+          Whether you're stopping by for a quick chai or settling in for a full thali — our doors are open from morning 'til night.
+        </p>
+
+        <div class="contact-box">
+          <div class="contact-item">
+            <div class="c-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <div class="c-label">Address</div>
+              <div class="c-value">Beside R.K. Marbel, Ring Road<br>Lucknow – 226022, U.P.</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon"><i class="fas fa-phone-alt"></i></div>
+            <div>
+              <div class="c-label">Phone &amp; WhatsApp</div>
+              <div class="c-value"><a href="tel:7905284884">+91 79052 84884</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon"><i class="fas fa-clock"></i></div>
+            <div>
+              <div class="c-label">Hours</div>
+              <div class="c-value">9:00 AM – 11:00 PM · Daily</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <div class="c-label">Email</div>
+              <div class="c-value"><a href="mailto:bhojanam@gmail.com">bhojanam@gmail.com</a></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-3">
+          <p class="c-label mb-2">Follow Us</p>
+          <div class="social-row">
+            <a href="#" class="social-btn" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-btn" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://wa.me/917905284884" class="social-btn" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" class="social-btn" title="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-7" data-aos="fade-left">
+        <div class="map-placeholder" style="height:420px;">
+          <i class="fas fa-map-marked-alt"></i>
+          <p style="color:rgba(255,255,255,.4);font-size:1rem;font-weight:600;">Beside R.K. Marbel</p>
+          <p>Ring Road, Lucknow – 226022</p>
+          <a href="https://maps.google.com/?q=Ring+Road+Lucknow+226022" target="_blank"
+             style="margin-top:.5rem; display:inline-flex; align-items:center; gap:.4rem; color:var(--saffron); font-size:.85rem; text-decoration:none; border:1px solid rgba(232,114,12,.3); padding:.4rem 1rem; border-radius:50px;">
+            <i class="fas fa-external-link-alt"></i> Open in Google Maps
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer bottom -->
+  <div class="footer-bottom mt-5">
+    <div class="container">
+      <p>© 2024 <span>Bhojanam</span>. All rights reserved. &nbsp;|&nbsp; Dine-in · Takeaway · Delivery &nbsp;|&nbsp; Kitty &amp; Gatherings welcome.</p>
+      <p style="margin-top:.3rem; font-size:.72rem;">Crafted with <span>♥</span> in Lucknow</p>
+    </div>
+  </div>
+</section>
+
+<!-- Back to top -->
+<a href="#home" id="btt" title="Back to top"><i class="fas fa-chevron-up"></i></a>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- AOS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+<script>
+  // AOS init
+  AOS.init({ once: true, offset: 60 });
+
+  // Navbar scroll
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Scroll-spy: highlight active category pill (no scrollIntoView – avoids freeze)
+  const catPills = document.querySelectorAll('.cat-pill');
+  const catSections = Array.from(document.querySelectorAll('.menu-category'));
+  const catNav = document.getElementById('catNav');
+
+  let ticking = false;
+  function updateActivePill() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      let current = catSections[0]?.id || '';
+      catSections.forEach(sec => {
+        if (sec.getBoundingClientRect().top <= 160) current = sec.id;
+      });
+      catPills.forEach(pill => {
+        const href = pill.getAttribute('href').replace('#', '');
+        const isActive = href === current;
+        if (isActive && !pill.classList.contains('active')) {
+          // scroll the nav bar horizontally to show active pill, don't touch page scroll
+          const pillLeft = pill.offsetLeft;
+          const navWidth = catNav.offsetWidth;
+          catNav.scrollTo({ left: pillLeft - navWidth / 2 + pill.offsetWidth / 2, behavior: 'smooth' });
+        }
+        pill.classList.toggle('active', isActive);
+      });
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', updateActivePill, { passive: true });
+
+  // Close navbar on mobile link click
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+      const collapse = document.getElementById('navMenu');
+      const bsCollapse = bootstrap.Collapse.getInstance(collapse);
+      if (bsCollapse) bsCollapse.hide();
+    });
+  });
+
+  // Back to top
+  const btt = document.getElementById('btt');
+  window.addEventListener('scroll', () => {
+    btt.classList.toggle('show', window.scrollY > 400);
+  });
+</script>
+</body>
+</html>
